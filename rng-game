@@ -1,0 +1,34 @@
+import random
+
+# Define rarities and their chances
+# The number is the "1 in X" chance
+rarities = {
+    "Common": 2,
+    "Uncommon": 5,
+    "Rare": 10,
+    "Epic": 25,
+    "Legendary": 50,
+    "Mythical": 100,
+    "Divine": 200,
+    "Prismatic": 500,
+    "Exalted": 1000,
+    "Transcendent": 5000
+}
+
+def roll_rarity():
+    roll = random.randint(1, 5000)  # Use the highest chance for simplicity
+    for rarity, chance in rarities.items():
+        if roll <= 5000 // chance:
+            return rarity
+    return "Common"  # fallback
+
+def rng_game():
+    print("Welcome to the RNG Loot Game! Roll as long as you want.")
+    while True:
+        input("Press Enter to roll...")
+        result = roll_rarity()
+        print(f"You got a **{result}** aura! ✨")
+        print("-" * 30)
+
+if __name__ == "__main__":
+    rng_game()
